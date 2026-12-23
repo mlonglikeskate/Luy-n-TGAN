@@ -1,0 +1,129 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #13100e;
+  --bg-elev: #1a1613;
+  --surface: #221c18;
+  --surface-hover: #29221d;
+  --border: #332b24;
+  --border-strong: #4a3f34;
+  --ink: #f1e8dc;
+  --ink-muted: #b5aa9c;
+  --ink-dim: #968a7c;
+  --amber: #d89f4e;
+  --amber-bright: #e6b468;
+  --amber-soft: rgba(216, 159, 78, 0.12);
+  --sage: #86ad82;
+  --sage-soft: rgba(134, 173, 130, 0.13);
+  --rust: #cf6f5e;
+  --rust-soft: rgba(207, 111, 94, 0.13);
+
+  --era-t1: #d89f4e; /* Warm brass - New Orleans & Chicago */
+  --era-t2: #cc8058; /* Copper horn - Swing & Big Band */
+  --era-t3: #83a3b8; /* Slate midnight - Pop 1990–nay */
+  --era-t4: #8ca87d; /* Bamboo sage - Vietnam */
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(900px 520px at 82% -10%, rgba(216, 159, 78, 0.085), transparent 60%),
+    radial-gradient(700px 460px at 10% 10%, rgba(204, 128, 88, 0.05), transparent 55%),
+    var(--bg);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  position: relative;
+}
+
+/* Subtle analog paper / vinyl sleeve grain */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 90;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.font-display {
+  font-family: "Newsreader", Georgia, serif;
+}
+
+.font-mono-meta {
+  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@keyframes slowSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.vinyl-spin {
+  animation: slowSpin 14s linear infinite;
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.view-enter {
+  animation: fadeSlideUp 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes qSwap {
+  from {
+    opacity: 0;
+    transform: translateX(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.q-enter {
+  animation: qSwap 0.18s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.search-hit {
+  background: rgba(216, 159, 78, 0.28);
+  color: #fff4df;
+  border-radius: 2px;
+  padding: 0 2px;
+}
+
+/* Custom warm scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #5e5043;
+}
